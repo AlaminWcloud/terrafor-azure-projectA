@@ -26,34 +26,14 @@ variable "location" {
 
 }
 variable "linux_vm_subnet_name" {
-  type = string
+  type    = string
   default = "Vm-subnet"
 }
 variable "linux_vm_nic_name" {
-  type = string
-  default = "vm-linux-nic-dev-uks-001"
-  
-}
-variable "linux_vm_name" {
-  description = "the name of the linux machine"
-  type = string
-}
-
-
-variable "source_image_reference" {
-  type = map(string)
-  default = {
-    publisher = "Canonical"
-    offer     = "ubuntu-24_04-lts"
-    sku       = "server"
-    version   = "latest"
-  }
-}
-variable "admin_username" {
   type    = string
-  default = "adminuser"
-}
+  default = "vm-linux-nic-dev-uks-001"
 
+}
 variable "admin_ssh_public_key_path" {
   type = string
 }
@@ -68,4 +48,25 @@ variable "os_disk" {
     caching              = "ReadWrite"
     storage_account_type = "Standard_LRS"
   }
+}
+
+variable "vm_config" {
+  type = object({
+    name                   = string
+    size                   = string
+    admin_username         = string
+    source_image_reference = map(string)
+  })
+  default = {
+    name           = "vm-linux-dev-uks-001"
+    size           = "Standard_B2ms"
+    admin_username = "adminuser"
+    source_image_reference = {
+      publisher = "Canonical"
+      offer     = "ubuntu-24_04-lts"
+      sku       = "server"
+      version   = "latest"
+    }
+  }
+
 }

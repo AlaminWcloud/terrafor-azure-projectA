@@ -4,6 +4,6 @@ resource "azurerm_resource_group" "rg_projectA_dev_uks_001" {
 
   tags = {
     "name"       = "projectA"
-    "enviroment" = "dev" 
+    "enviroment" = "dev"
   }
 }
