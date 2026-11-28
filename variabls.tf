@@ -92,3 +92,4 @@ variable "storage_account" {
     }, 
 }
 }
+
