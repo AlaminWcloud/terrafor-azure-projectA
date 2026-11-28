@@ -1,6 +1,6 @@
 locals {
   common_tags = {
     project = "projectA"
-    owner = "Wcloud"
+    owner   = "Wcloud"
   }
 }

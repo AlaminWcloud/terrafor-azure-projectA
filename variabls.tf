@@ -75,21 +75,48 @@ variable "example_tuple" {
   default = ["value", 0, false]
 }
 
+variable "is_production" {
+
+}
 variable "storage_account" {
   description = "storage account name "
   type = map(object({
-    tier = string
+    tier        = string
     replication = string
   }))
   default = {
     "stprojectadevuks001" = {
-      tier = "Standard"
+      tier        = "Standard"
       replication = "LRS"
     },
     "stprojectadevuks002" = {
-      tier = "premium"
+      tier        = "premium"
       replication = "LRS"
-    }, 
-}
+    },
+  }
 }
 
+variable "nsg_rules" {
+  type = map(object({
+    priority                   = number
+    direction                  = string
+    access                     = string
+    protocol                   = string
+    source_port_range          = string
+    destination_port_range     = string
+    source_address_prefix      = string
+    destination_address_prefix = string
+  }))
+  default = {
+    "AllowSSH" = {
+      priority                   = 100
+      direction                  = "Inbound"
+      access                     = "Allow"
+      protocol                   = "Tcp"
+      source_port_range          = "*"
+      destination_port_range     = "22"
+      source_address_prefix      = "*"
+      destination_address_prefix = "*"
+    }
+  }
+}

@@ -15,7 +15,7 @@ resource "azurerm_network_security_group" "nsg" {
     destination_address_prefix = "*"
   }
 
-security_rule {
+  security_rule {
     name                       = "AllowHTTP"
     priority                   = 200
     direction                  = "Inbound"
@@ -26,6 +26,6 @@ security_rule {
     source_address_prefix      = "*"
     destination_address_prefix = "*"
   }
-  
+
 }
 
