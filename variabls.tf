@@ -75,9 +75,6 @@ variable "example_tuple" {
   default = ["value", 0, false]
 }
 
-variable "is_production" {
-
-}
 variable "storage_account" {
   description = "storage account name "
   type = map(object({
