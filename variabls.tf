@@ -75,8 +75,8 @@ variable "example_tuple" {
   default = ["value", 0, false]
 }
 
-variable "storage_account" {
-  description = "storage account name "
+variable "storage_account_name" {
+  description = "storage account name"
   type = map(object({
     tier        = string
     replication = string
@@ -87,7 +87,7 @@ variable "storage_account" {
       replication = "LRS"
     },
     "stprojectadevuks002" = {
-      tier        = "premium"
+      tier        = "Premium"
       replication = "LRS"
     },
   }

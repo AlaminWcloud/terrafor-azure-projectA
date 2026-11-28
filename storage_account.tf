@@ -1,5 +1,5 @@
 resource "azurerm_storage_account" "storage_account" {
-  for_each                 = var.storage_account
+  for_each                 = var.storage_account_name
   name                     = each.key
   resource_group_name      = azurerm_resource_group.rg_projectA_dev_uks_001.name
   location                 = azurerm_resource_group.rg_projectA_dev_uks_001.location
@@ -11,6 +11,6 @@ resource "azurerm_storage_account" "storage_account" {
 
 resource "azurerm_storage_container" "container" {
   name               = "syslog"
-  storage_account_id = azurerm_storage_account.storage_account[0].id
+  storage_account_id = azurerm_storage_account.storage_account["stprojectadevuks001"].id
 
 }
