@@ -12,7 +12,7 @@ digraph {
 		"[root] azurerm_network_interface.vm_linux_nic_dev_uks_001 (expand)" [label = "azurerm_network_interface.vm_linux_nic_dev_uks_001", shape = "box"]
 		"[root] azurerm_public_ip.bastion_ip (expand)" [label = "azurerm_public_ip.bastion_ip", shape = "box"]
 		"[root] azurerm_public_ip.nat_gateway_ip (expand)" [label = "azurerm_public_ip.nat_gateway_ip", shape = "box"]
-		"[root] azurerm_resource_group.rg-projectA-dev-uks-001 (orphan)" [label = "azurerm_resource_group.rg-projectA-dev-uks-001", shape = "box"]
+		"[root] azurerm_resource_group.rg_projectA_dev_uks_001 (orphan)" [label = "azurerm_resource_group.rg_projectA_dev_uks_001", shape = "box"]
 		"[root] azurerm_resource_group.rg_projectA_dev_uks_001 (expand)" [label = "azurerm_resource_group.rg_projectA_dev_uks_001", shape = "box"]
 		"[root] azurerm_storage_account.storage_account (expand)" [label = "azurerm_storage_account.storage_account", shape = "box"]
 		"[root] azurerm_subnet.Vm_subnet (expand)" [label = "azurerm_subnet.Vm_subnet", shape = "box"]
@@ -36,27 +36,27 @@ digraph {
 		"[root] var.virtual_network_name" [label = "var.virtual_network_name", shape = "note"]
 		"[root] azurerm_bastion_host.bastion (expand)" -> "[root] azurerm_public_ip.bastion_ip (expand)"
 		"[root] azurerm_bastion_host.bastion (expand)" -> "[root] azurerm_subnet.bastion (expand)"
-		"[root] azurerm_linux_virtual_machine.vm_linux_dev_uks_001 (expand)" -> "[root] azurerm_resource_group.rg-projectA-dev-uks-001 (orphan)"
+		"[root] azurerm_linux_virtual_machine.vm_linux_dev_uks_001 (expand)" -> "[root] azurerm_resource_group.rg_projectA_dev_uks_001 (orphan)"
 		"[root] azurerm_linux_virtual_machine.vm_linux_dev_uks_001 (expand)" -> "[root] var.admin_ssh_public_key_path"
 		"[root] azurerm_linux_virtual_machine.vm_linux_dev_uks_001 (expand)" -> "[root] var.admin_username"
 		"[root] azurerm_linux_virtual_machine.vm_linux_dev_uks_001 (expand)" -> "[root] var.linux_vm_name"
 		"[root] azurerm_linux_virtual_machine.vm_linux_dev_uks_001 (expand)" -> "[root] var.os_disk"
 		"[root] azurerm_linux_virtual_machine.vm_linux_dev_uks_001 (expand)" -> "[root] var.source_image_reference"
-		"[root] azurerm_managed_disk.data_disk_1 (expand)" -> "[root] azurerm_resource_group.rg-projectA-dev-uks-001 (orphan)"
-		"[root] azurerm_managed_disk.data_disk_2 (expand)" -> "[root] azurerm_resource_group.rg-projectA-dev-uks-001 (orphan)"
+		"[root] azurerm_managed_disk.data_disk_1 (expand)" -> "[root] azurerm_resource_group.rg_projectA_dev_uks_001 (orphan)"
+		"[root] azurerm_managed_disk.data_disk_2 (expand)" -> "[root] azurerm_resource_group.rg_projectA_dev_uks_001 (orphan)"
 		"[root] azurerm_monitor_diagnostic_setting.diagnotic_settings (expand)" -> "[root] azurerm_storage_account.storage_account (expand)"
-		"[root] azurerm_nat_gateway.nat_gatway (expand)" -> "[root] azurerm_resource_group.rg-projectA-dev-uks-001 (orphan)"
+		"[root] azurerm_nat_gateway.nat_gatway (expand)" -> "[root] azurerm_resource_group.rg_projectA_dev_uks_001 (orphan)"
 		"[root] azurerm_nat_gateway_public_ip_association.natgw_ip_asso (expand)" -> "[root] azurerm_nat_gateway.nat_gatway (expand)"
 		"[root] azurerm_nat_gateway_public_ip_association.natgw_ip_asso (expand)" -> "[root] azurerm_public_ip.nat_gateway_ip (expand)"
-		"[root] azurerm_network_interface.vm_linux_nic_dev_uks_001 (expand)" -> "[root] azurerm_resource_group.rg-projectA-dev-uks-001 (orphan)"
+		"[root] azurerm_network_interface.vm_linux_nic_dev_uks_001 (expand)" -> "[root] azurerm_resource_group.rg_projectA_dev_uks_001 (orphan)"
 		"[root] azurerm_network_interface.vm_linux_nic_dev_uks_001 (expand)" -> "[root] var.linux_vm_nic_name"
-		"[root] azurerm_public_ip.bastion_ip (expand)" -> "[root] azurerm_resource_group.rg-projectA-dev-uks-001 (orphan)"
-		"[root] azurerm_public_ip.nat_gateway_ip (expand)" -> "[root] azurerm_resource_group.rg-projectA-dev-uks-001 (orphan)"
-		"[root] azurerm_resource_group.rg-projectA-dev-uks-001 (orphan)" -> "[root] provider[\"registry.terraform.io/hashicorp/azurerm\"]"
+		"[root] azurerm_public_ip.bastion_ip (expand)" -> "[root] azurerm_resource_group.rg_projectA_dev_uks_001 (orphan)"
+		"[root] azurerm_public_ip.nat_gateway_ip (expand)" -> "[root] azurerm_resource_group.rg_projectA_dev_uks_001 (orphan)"
+		"[root] azurerm_resource_group.rg_projectA_dev_uks_001 (orphan)" -> "[root] provider[\"registry.terraform.io/hashicorp/azurerm\"]"
 		"[root] azurerm_resource_group.rg_projectA_dev_uks_001 (expand)" -> "[root] provider[\"registry.terraform.io/hashicorp/azurerm\"]"
 		"[root] azurerm_resource_group.rg_projectA_dev_uks_001 (expand)" -> "[root] var.location"
 		"[root] azurerm_resource_group.rg_projectA_dev_uks_001 (expand)" -> "[root] var.rescource_group_name"
-		"[root] azurerm_storage_account.storage_account (expand)" -> "[root] azurerm_resource_group.rg-projectA-dev-uks-001 (orphan)"
+		"[root] azurerm_storage_account.storage_account (expand)" -> "[root] azurerm_resource_group.rg_projectA_dev_uks_001 (orphan)"
 		"[root] azurerm_subnet.Vm_subnet (expand)" -> "[root] provider[\"registry.terraform.io/hashicorp/azurerm\"]"
 		"[root] azurerm_subnet.Vm_subnet (expand)" -> "[root] var.address_prefixes"
 		"[root] azurerm_subnet.Vm_subnet (expand)" -> "[root] var.linux_vm_subnet_name"

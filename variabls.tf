@@ -1,7 +1,7 @@
 variable "rescource_group_name" {
   description = "the name of the resource group"
   type        = string
-  default     = "rg-projectA-dev-uks-001"
+  default     = "rg_projectA_dev_uks_001"
 
 }
 variable "virtual_network_name" {
@@ -27,11 +27,11 @@ variable "location" {
 }
 variable "linux_vm_subnet_name" {
   type    = string
-  default = "Vm-subnet"
+  default = "Vm_subnet"
 }
 variable "linux_vm_nic_name" {
   type    = string
-  default = "vm-linux-nic-dev-uks-001"
+  default = "vm_linux_nic_dev_uks_001"
 
 }
 variable "admin_ssh_public_key_path" {
@@ -58,7 +58,7 @@ variable "vm_config" {
     source_image_reference = map(string)
   })
   default = {
-    name           = "vm-linux-dev-uks-001"
+    name           = "vm_linux_dev_uks_001"
     size           = "Standard_B2ms"
     admin_username = "adminuser"
     source_image_reference = {
@@ -69,4 +69,26 @@ variable "vm_config" {
     }
   }
 
+}
+variable "example_tuple" {
+  type    = tuple([string, number, bool])
+  default = ["value", 0, false]
+}
+
+variable "storage_account" {
+  description = "storage account name "
+  type = map(object({
+    tier = string
+    replication = string
+  }))
+  default = {
+    "stprojectadevuks001" = {
+      tier = "Standard"
+      replication = "LRS"
+    },
+    "stprojectadevuks002" = {
+      tier = "premium"
+      replication = "LRS"
+    }, 
+}
 }
