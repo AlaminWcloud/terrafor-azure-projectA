@@ -10,13 +10,13 @@ dynamic "security_rule" {
   content {
     name                       = rules.key
     priority                   = rules.value.priority
-    direction                  = "Inbound"
-    access                     = "Allow"
-    protocol                   = "Tcp"
-    source_port_range          = "*"
-    destination_port_range     = "22"
-    source_address_prefix      = "*"
-    destination_address_prefix = "*"
+    direction                  = rules.value.direction
+    access                     = rules.value.access
+    protocol                   = rules.value.protocol
+    source_port_range          = rules.value.source_port_range 
+    destination_port_range     = rules.value.destination_port_range  
+    source_address_prefix      = rules.value.source_address_prefix
+    destination_address_prefix = rules.value.destination_address_prefix
   }
 }
 
