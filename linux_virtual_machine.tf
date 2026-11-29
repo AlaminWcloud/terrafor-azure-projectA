@@ -1,6 +1,6 @@
 resource "azurerm_network_interface" "vm_linux_nic_dev_uks_001" {
   name                = var.linux_vm_nic_name
-  location            = azurerm_resource_group.rg_projectA_dev_uks_001.location
+  location            = modules.resource_group.this.location
   resource_group_name = modules.resource_group.this.name
 
   ip_configuration {
@@ -13,7 +13,7 @@ resource "azurerm_network_interface" "vm_linux_nic_dev_uks_001" {
 resource "azurerm_linux_virtual_machine" "vm_linux_dev_uks_001" {
   name                = var.vm_config.name
   resource_group_name = modules.resource_group.this.name
-  location            = azurerm_resource_group.rg_projectA_dev_uks_001.location
+  location            = modules.resource_group.this.location
   size                = var.vm_config.size
   admin_username      = var.vm_config.admin_username
   network_interface_ids = [
