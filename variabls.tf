@@ -95,8 +95,8 @@ variable "storage_account_name" {
 
 variable "is_production" {
   description = "if true, deploy production  tier storage account"
-  type = bool
-  default = false
+  type        = bool
+  default     = true
 }
 
 variable "nsg_rules" {
