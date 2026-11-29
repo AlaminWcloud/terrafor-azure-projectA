@@ -1,4 +1,4 @@
-variable "rescource_group_name" {
+variable "resource_group_name" {
   description = "the name of the resource group"
   type        = string
   default     = "rg_projectA_dev_uks_001"
@@ -11,7 +11,7 @@ variable "virtual_network_name" {
 
 }
 
-variable "Project_name" {
+variable "project_name" {
   description = "the name of the project"
 }
 
