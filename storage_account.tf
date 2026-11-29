@@ -10,6 +10,7 @@ resource "azurerm_storage_account" "storage_account" {
 }
 
 resource "azurerm_storage_container" "container" {
+  count              = var.is_production ? 1 : 0
   name               = "syslog"
   storage_account_id = azurerm_storage_account.storage_account["stprojectadevuks001"].id
 
