@@ -1,8 +1,8 @@
 resource "azurerm_storage_account" "storage_account" {
   for_each                 = var.storage_account_name
   name                     = each.key
-  resource_group_name      = modules.resource_group.this.name
-  location                 = modules.resource_group.this.location
+  resource_group_name      = azurerm_resource_group.rg_projectA_dev_uks_001.name
+  location                 = azurerm_resource_group.rg_projectA_dev_uks_001.location
   account_tier             = var.is_production ? "Premium" : "Standard"
   account_replication_type = each.value.replication
 

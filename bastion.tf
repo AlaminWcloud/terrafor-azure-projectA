@@ -1,7 +1,7 @@
 resource "azurerm_bastion_host" "bastion" {
   name                = "bastion-projectA-dev-uks-001"
-  location            = modules.resource_group.this.location
-  resource_group_name = modules.resource_group.this.name
+  location            = azurerm_resource_group.rg_projectA_dev_uks_001.location
+  resource_group_name = azurerm_resource_group.rg_projectA_dev_uks_001.name
 
   ip_configuration {
     name                 = "bastionipconfiguration"
