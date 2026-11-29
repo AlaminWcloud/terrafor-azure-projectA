@@ -11,6 +11,10 @@ variable "virtual_network_name" {
 
 }
 
+variable "Project_name" {
+  description = "the name of the project"
+}
+
 variable "address_prefixes" {
   type    = list(string)
   default = ["10.0.0.0/24", "10.0.1.0/24"]
