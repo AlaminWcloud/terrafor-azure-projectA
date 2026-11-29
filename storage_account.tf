@@ -3,7 +3,7 @@ resource "azurerm_storage_account" "storage_account" {
   name                     = each.key
   resource_group_name      = azurerm_resource_group.rg_projectA_dev_uks_001.name
   location                 = azurerm_resource_group.rg_projectA_dev_uks_001.location
-  account_tier             = each.value.tier
+  account_tier             = var.is_production ? "Premium" : "Standard"
   account_replication_type = each.value.replication
 
   tags = local.common_tags

@@ -89,8 +89,14 @@ variable "storage_account_name" {
     "stprojectadevuks002" = {
       tier        = "Premium"
       replication = "LRS"
-    },
+    }
   }
+}
+
+variable "is_production" {
+  description = "if true, deploy production  tier storage account"
+  type = bool
+  default = false
 }
 
 variable "nsg_rules" {
