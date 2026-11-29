@@ -1,5 +1,5 @@
 module "resource_group" {
-  source = "/Users/macbook/modules/terraform-azure-resourcegroup"
+  source = "github.com/AlaminWcloud/terraform-azure-resourcegroup.git"
 
   resource_group_name = var.resource_group_name
   project_name        = var.project_name
