@@ -1,7 +1,7 @@
 resource "azurerm_managed_disk" "data_disk_1" {
   name                 = "data-disk-1"
-  location             = azurerm_resource_group.rg_projectA_dev_uks_001.location
-  resource_group_name  = azurerm_resource_group.rg_projectA_dev_uks_001.name
+  location             = module.resource_group.resource_group_location
+  resource_group_name  = module.resource_group.resource_group_name
   storage_account_type = "Standard_LRS"
   create_option        = "Empty"
   disk_size_gb         = "10"
